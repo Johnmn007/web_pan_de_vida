@@ -739,7 +739,7 @@
           btn.addEventListener("click", () => applyFilter(btn.dataset.filter)),
         );
 
-      async function initData() {
+async function initData() {
         let data = loadData();
         if (!data) {
           try {

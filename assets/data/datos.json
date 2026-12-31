@@ -37,15 +37,15 @@
     { "id": "g9", "tipo": "foto", "titulo": "Juntos en fe", "fecha": "2025-06-01", "src": "assets/images/aniv8.jpg" },
     { "id": "g10", "tipo": "foto", "titulo": "Comunidad", "fecha": "2025-06-01", "src": "assets/images/aniv9.jpg" },
     { "id": "g11", "tipo": "foto", "titulo": "Aniversario", "fecha": "2025-06-01", "src": "assets/images/aniv10.jpg" },
-    { "id": "n1", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/nin\u00f1os.jpg" },
-    { "id": "n2", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/ni\u00f13.jpg" },
-    { "id": "n3", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/ni\u00f14.jpg" },
-    { "id": "n4", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/no\u00f12.jpg" }
+    { "id": "n1", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/ninños.jpg" },
+    { "id": "n2", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/niñ�.jpg" },
+    { "id": "n3", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/niñ4.jpg" },
+    { "id": "n4", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/noñ2.jpg" }
   ],
   "cumpleanos": [
-    { "id": "c1", "mes": 1, "dia": 5, "nombre": "David Mendoza" },
-    { "id": "c2", "mes": 1, "dia": 12, "nombre": "Rosa Quispe" },
-    { "id": "c3", "mes": 1, "dia": 18, "nombre": "Pedro Huamán" },
+    { "id": "c1", "mes": 1, "dia": 5, "nombre": "Stefany Saori Torres Davila" },
+    { "id": "c2", "mes": 1, "dia": 12, "nombre": "Albina Chavez" },
+    { "id": "c3", "mes": 1, "dia": 18, "nombre": "Enoc Salazar" },
     { "id": "c4", "mes": 1, "dia": 25, "nombre": "Lucía Vargas" },
     { "id": "c5", "mes": 2, "dia": 2, "nombre": "Mateo Flores" },
     { "id": "c6", "mes": 2, "dia": 14, "nombre": "Elena Condori" },
@@ -56,11 +56,11 @@
     { "id": "c11", "mes": 3, "dia": 22, "nombre": "Andrés Medina" },
     { "id": "c12", "mes": 3, "dia": 30, "nombre": "Sofía Castillo" },
     { "id": "c13", "mes": 4, "dia": 3, "nombre": "Daniel Paredes" },
-    { "id": "c14", "mes": 4, "dia": 11, "nombre": "Valeria Ríos" },
-    { "id": "c15", "mes": 4, "dia": 19, "nombre": "Gabriel Chávez" },
-    { "id": "c16", "mes": 4, "dia": 27, "nombre": "Camila Ortega" },
-    { "id": "c17", "mes": 5, "dia": 6, "nombre": "Lucas Silva" },
-    { "id": "c18", "mes": 5, "dia": 14, "nombre": "Victoria Morales" },
+    { "id": "c14", "mes": 4, "dia": 11, "nombre": "Reychel A Ramirez Rivas" },
+    { "id": "c15", "mes": 4, "dia": 19, "nombre": "Maria Hilmer Yaycate Aspajo" },
+    { "id": "c16", "mes": 4, "dia": 27, "nombre": "Nolita Viviana Gonzales Montenegro" },
+    { "id": "c17", "mes": 5, "dia": 6, "nombre": "Hector Toribio" },
+    { "id": "c18", "mes": 5, "dia": 14, "nombre": "Ruth Thalia Paredes Yaycate" },
     { "id": "c19", "mes": 5, "dia": 21, "nombre": "Nicolás Guerrero" },
     { "id": "c20", "mes": 5, "dia": 29, "nombre": "Mariana Vega" },
     { "id": "c21", "mes": 6, "dia": 1, "nombre": "Sebastián Cruz" },
@@ -69,8 +69,8 @@
     { "id": "c24", "mes": 6, "dia": 24, "nombre": "Valentina Núñez" },
     { "id": "c25", "mes": 7, "dia": 4, "nombre": "Alejandro Acosta" },
     { "id": "c26", "mes": 7, "dia": 13, "nombre": "Antonella Pineda" },
-    { "id": "c27", "mes": 7, "dia": 20, "nombre": "Diego Molina" },
-    { "id": "c28", "mes": 7, "dia": 27, "nombre": "Isabella Soto" },
+    { "id": "c27", "mes": 7, "dia": 27, "nombre": "Erick Torres Davila" },
+    { "id": "c28", "mes": 7, "dia": 20, "nombre": "Enoc Salazar" },
     { "id": "c29", "mes": 8, "dia": 7, "nombre": "Martín Cabrera" },
     { "id": "c30", "mes": 8, "dia": 16, "nombre": "Emilia Aguilar" },
     { "id": "c31", "mes": 8, "dia": 23, "nombre": "Tomás Espinoza" },
@@ -79,18 +79,18 @@
     { "id": "c34", "mes": 9, "dia": 12, "nombre": "Natalia Farfán" },
     { "id": "c35", "mes": 9, "dia": 19, "nombre": "Ignacio Bravo" },
     { "id": "c36", "mes": 9, "dia": 26, "nombre": "Juliana Rojas" },
-    { "id": "c37", "mes": 10, "dia": 9, "nombre": "Ricardo Villanueva" },
+    { "id": "c37", "mes": 10, "dia": 9, "nombre": "John Saboya Fulca" },
     { "id": "c38", "mes": 10, "dia": 18, "nombre": "Daniela Montoya" },
     { "id": "c39", "mes": 10, "dia": 25, "nombre": "Fernando Ocampo" },
-    { "id": "c40", "mes": 10, "dia": 30, "nombre": "Gabriela Paz" },
+    { "id": "c40", "mes": 10, "dia": 30, "nombre": "Nicole Katnise Pilco Lopez" },
     { "id": "c41", "mes": 11, "dia": 2, "nombre": "Mauricio León" },
     { "id": "c42", "mes": 11, "dia": 11, "nombre": "Andrea Guzmán" },
     { "id": "c43", "mes": 11, "dia": 19, "nombre": "Víctor Campos" },
     { "id": "c44", "mes": 11, "dia": 28, "nombre": "Beatriz Sandoval" },
-    { "id": "c45", "mes": 12, "dia": 6, "nombre": "Raúl Fuentes" },
-    { "id": "c46", "mes": 12, "dia": 15, "nombre": "Claudia Mejía" },
-    { "id": "c47", "mes": 12, "dia": 22, "nombre": "Héctor Navarro" },
-    { "id": "c48", "mes": 12, "dia": 31, "nombre": "Patricia Rubio" }
+    { "id": "c45", "mes": 12, "dia": 6, "nombre": "Bryan Efrain Bustamante Cardenas" },
+    { "id": "c46", "mes": 12, "dia": 15, "nombre": "Esmith Pacaya" },
+    { "id": "c47", "mes": 12, "dia": 13, "nombre": "Doris Deysi López Panduro" },
+    { "id": "c48", "mes": 12, "dia": 22, "nombre": "Marvi Pilco Silvano" }
   ],
   "semanario": {
     "semana": "Semana actual",
@@ -116,4 +116,5 @@
       { "id": "l6", "dia": "Sábado", "personas": "Por asignar", "detalle": "Arreglo final del santuario" }
     ]
   }
-}
+} 
+ 
