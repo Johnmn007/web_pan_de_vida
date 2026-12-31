@@ -405,36 +405,50 @@
           if (a.tipo !== "video") a.src = imageSrc(a.src);
         });
       }
-      function loadData() {
+      async function loadData() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
-          const obj = JSON.parse(raw);
-          if (
-            obj &&
-            Array.isArray(obj.avisos) &&
-            Array.isArray(obj.actividades)
-          ) {
-            if (!Array.isArray(obj.cumpleanos))
-              obj.cumpleanos = JSON.parse(
-                JSON.stringify(DEFAULT_DATA.cumpleanos),
-              );
-            if (!obj.semanario)
-              obj.semanario = JSON.parse(
-                JSON.stringify(DEFAULT_DATA.semanario),
-              );
-            if (!Array.isArray(obj.semanario.cultos))
-              obj.semanario.cultos = JSON.parse(
-                JSON.stringify(DEFAULT_DATA.semanario.cultos),
-              );
-            obj.semanario.cultos.forEach((c) => {
-              if (!c.hora) c.hora = "7:30 PM";
-            });
-            normalizeActividades(obj.actividades);
-            return obj;
+          if (raw) {
+            const obj = JSON.parse(raw);
+            if (
+              obj &&
+              Array.isArray(obj.avisos) &&
+              Array.isArray(obj.actividades)
+            ) {
+              if (!Array.isArray(obj.cumpleanos))
+                obj.cumpleanos = JSON.parse(
+                  JSON.stringify(DEFAULT_DATA.cumpleanos),
+                );
+              if (!obj.semanario)
+                obj.semanario = JSON.parse(
+                  JSON.stringify(DEFAULT_DATA.semanario),
+                );
+              if (!Array.isArray(obj.semanario.cultos))
+                obj.semanario.cultos = JSON.parse(
+                  JSON.stringify(DEFAULT_DATA.semanario.cultos),
+                );
+              obj.semanario.cultos.forEach((c) => {
+                if (!c.hora) c.hora = "7:30 PM";
+              });
+              normalizeActividades(obj.actividades);
+              return obj;
+            }
           }
         } catch (e) {}
-        return null;
+        // Si no hay localStorage o no es válido, intenta cargar desde el servidor
+        try {
+          const res = await fetch("assets/data/datos.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (
+              Array.isArray(data.cumpleanos)
+            ) {
+              return data;
+            }
+          }
+        } catch (e) {}
+        // Último recurso: datos por defecto
+        return DEFAULT_DATA;
       }
       function escapeHtml(s) {
         return String(s || "").replace(
@@ -740,7 +754,7 @@
         );
 
 async function initData() {
-        let data = loadData();
+        let data = await loadData();
         if (!data) {
           try {
             const res = await fetch("assets/data/datos.json", { cache: "no-store" });
