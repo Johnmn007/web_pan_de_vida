@@ -440,11 +440,7 @@
           const res = await fetch("assets/data/datos.json", { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (
-              Array.isArray(data.cumpleanos)
-            ) {
-              return data;
-            }
+            return data;
           }
         } catch (e) {}
         // Último recurso: datos por defecto
