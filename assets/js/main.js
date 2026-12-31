@@ -740,13 +740,14 @@
         );
 
       async function initData() {
-        let data = loadData();
-        if (!data) {
-          try {
-            const res = await fetch("assets/data/datos.json", { cache: "no-store" });
-            if (res.ok) data = await res.json();
-          } catch (e) {}
-        }
+        let data = null;
+        // Siempre intenta cargar desde el servidor primero
+        try {
+          const res = await fetch("assets/data/datos.json", { cache: "no-store" });
+          if (res.ok) data = await res.json();
+        } catch (e) {}
+        // Solo usa localStorage si el fetch falló
+        if (!data) data = loadData();
         if (!data) data = DEFAULT_DATA;
         if (!Array.isArray(data.cumpleanos))
           data.cumpleanos = JSON.parse(JSON.stringify(DEFAULT_DATA.cumpleanos));
