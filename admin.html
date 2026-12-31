@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrar | IDDP Pan de Vida</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#163b7a">
+  <link rel="icon" href="assets/images/logo_pdv.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="min-h-screen">
+
+  <div id="adminGate">
+    <div class="gate-card bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="h-12 w-12 rounded-full bg-white ring-2 ring-gold-400/60 p-1.5 flex items-center justify-center shadow-sm">
+          <img src="assets/images/logo_pdv.png" alt="Logo Pan de Vida" class="h-full w-full object-contain">
+        </span>
+        <div>
+          <p class="font-serif font-bold text-brand-900 text-lg leading-tight">Pan de Vida</p>
+          <p class="text-[11px] tracking-[.16em] uppercase text-brand-700 font-semibold">Acceso administrador</p>
+        </div>
+      </div>
+      <p class="text-slate-600 text-sm mb-4">Esta área es solo para el administrador de la página. Ingresa la clave para continuar.</p>
+      <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="adminPass">Clave</label>
+      <div class="relative">
+        <input id="adminPass" type="password" class="field pr-12" placeholder="Ingresa la clave" autocomplete="current-password">
+        <button id="togglePass" type="button" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-brand-900" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
+          <svg id="eyeOpen" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="eyeClosed" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true" class="hidden"><path stroke-linecap="round" d="M3 3l18 18M10.6 5.7A10.6 10.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.6 16.6 0 0 1-3.2 4M6.2 7.2A16.4 16.4 0 0 0 2.5 12S6 18.5 12 18.5c1.5 0 2.8-.4 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+      <p id="gateError" class="hidden text-sm text-red-600 mt-2">Clave incorrecta.</p>
+      <button id="gateBtn" type="button" class="mt-4 w-full bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl cursor-pointer">Entrar al panel</button>
+      <p class="text-xs text-slate-500 mt-3">Clave inicial: <code class="bg-slate-100 px-1.5 py-0.5 rounded">pandavida2026</code> (puedes cambiarla en <code class="bg-slate-100 px-1.5 py-0.5 rounded">admin.html</code>).</p>
+      <a href="index.html" class="block text-center text-sm text-slate-500 hover:text-brand-700 mt-4">Volver al sitio</a>
+      <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">Nota: esta protección es básica (sitio estático). Para mayor seguridad, usa hosting con acceso protegido.</p>
+    </div>
+  </div>
+
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="h-12 w-12 rounded-full bg-white ring-2 ring-gold-400/60 p-1.5 flex items-center justify-center shadow-sm">
+          <img src="assets/images/logo_pdv.png" alt="Logo Pan de Vida" class="h-full w-full object-contain">
+        </span>
+        <div>
+          <p class="font-serif font-bold text-brand-900 text-lg leading-tight">Pan de Vida</p>
+          <p class="text-[11px] tracking-[.16em] uppercase text-brand-700 font-semibold">Panel de administración</p>
+        </div>
+      </a>
+      <a href="index.html" class="text-sm font-semibold text-brand-700 hover:text-brand-900">&larr; Volver al sitio</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8">
+    <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-5 mb-8">
+      <p class="font-semibold">Modo de administración local</p>
+      <p class="mt-1 text-sm leading-relaxed">Los cambios se guardan en <strong>este navegador</strong> para vista previa inmediata. Para publicarlos a todos, pulsa <strong>“Descargar datos.json”</strong> y reemplaza el archivo <code class="bg-amber-100 px-1.5 py-0.5 rounded">assets/data/datos.json</code> en tu hosting (y sube las fotos nuevas a <code class="bg-amber-100 px-1.5 py-0.5 rounded">assets/images/</code>).</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <button id="tabAvisos" class="tab active px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 bg-white">Avisos</button>
+      <button id="tabActividades" class="tab px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 bg-white">Fotos y videos</button>
+      <button id="tabCumpleanos" class="tab px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 bg-white">Cumpleaños</button>
+      <button id="tabSemanario" class="tab px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 bg-white">Semanario</button>
+      <div class="flex-1"></div>
+      <button id="btnExport" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-brand-900 text-white hover:bg-brand-800">Descargar datos.json</button>
+      <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-50 cursor-pointer">
+        Importar JSON
+        <input id="importFile" type="file" accept="application/json" class="hidden">
+      </label>
+      <button id="btnReset" class="px-4 py-2.5 rounded-full text-sm font-semibold text-red-700 border border-red-200 bg-white hover:bg-red-50">Restablecer</button>
+    </div>
+
+    <section id="panelAvisos" class="grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2">
+        <form id="avisoForm" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Nuevo aviso</h2>
+          <p class="text-sm text-slate-500 mt-1">Crea un aviso, evento o pedido de oración.</p>
+          <div class="mt-5 space-y-4">
+            <input type="hidden" id="avisoId">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="avisoTipo">Tipo</label>
+              <select id="avisoTipo" class="field">
+                <option>Evento</option><option>Aviso</option><option>Oración</option><option>Urgente</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="avisoTitulo">Título</label>
+              <input id="avisoTitulo" class="field" required placeholder="Ej. Culto de jóvenes">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="avisoFecha">Fecha</label>
+              <input id="avisoFecha" type="date" class="field" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="avisoDesc">Descripción</label>
+              <textarea id="avisoDesc" rows="4" class="field resize-none" required placeholder="Detalles del aviso..."></textarea>
+            </div>
+            <label class="flex items-center gap-2 text-sm text-slate-700">
+              <input id="avisoDestacado" type="checkbox" class="w-4 h-4 accent-[#163b7a]"> Marcar como destacado
+            </label>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl">Guardar aviso</button>
+              <button type="button" id="avisoCancelar" class="px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">Limpiar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Avisos publicados</h2>
+          <span id="avisosCount" class="text-sm text-slate-500"></span>
+        </div>
+        <div id="avisosList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <section id="panelActividades" class="hidden grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2">
+        <form id="actForm" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Nueva foto / video</h2>
+          <p class="text-sm text-slate-500 mt-1">Agrega una foto o un video de YouTube/Vimeo.</p>
+          <div class="mt-5 space-y-4">
+            <input type="hidden" id="actId">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="actTipo">Tipo</label>
+              <select id="actTipo" class="field">
+                <option value="foto">Foto</option>
+                <option value="video">Video (YouTube/Vimeo)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="actTitulo">Título</label>
+              <input id="actTitulo" class="field" required placeholder="Ej. Aniversario 25">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="actFecha">Fecha</label>
+              <input id="actFecha" type="date" class="field" required>
+            </div>
+            <div id="fotoFields">
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="actFile">Foto</label>
+              <input id="actFile" type="file" accept="image/*" class="field">
+              <p class="text-xs text-slate-500 mt-2">Para publicar en la web: sube la foto a la carpeta del sitio y escribe aquí su nombre exacto. (Si solo seleccionas el archivo, se guardará como vista previa local.)</p>
+              <input id="actSrcManual" class="field mt-2" placeholder="Nombre de archivo (ej. aniv11.jpg)">
+            </div>
+            <div id="videoFields" class="hidden">
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="actVideoUrl">URL del video</label>
+              <input id="actVideoUrl" class="field" placeholder="https://www.youtube.com/watch?v=...">
+              <p class="text-xs text-slate-500 mt-2">Pega el enlace de YouTube o Vimeo.</p>
+            </div>
+            <div id="actPreviewWrap" class="hidden">
+              <p class="text-sm font-semibold text-slate-700 mb-1.5">Vista previa</p>
+              <img id="actPreview" class="w-full h-44 object-cover rounded-xl bg-slate-100" alt="Vista previa">
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl">Guardar</button>
+              <button type="button" id="actCancelar" class="px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">Limpiar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Galería publicada</h2>
+          <span id="actCount" class="text-sm text-slate-500"></span>
+        </div>
+        <div id="actList" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="panelCumpleanos" class="hidden grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2">
+        <form id="cumpleForm" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Añadir cumpleaños</h2>
+          <p class="text-sm text-slate-500 mt-1">Registra a los miembros para el rol de cumpleaños.</p>
+          <div class="mt-5 space-y-4">
+            <input type="hidden" id="cumpleId">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cumpleNombre">Nombre completo</label>
+              <input id="cumpleNombre" class="field" required placeholder="Ej. María Quispe">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cumpleMes">Mes</label>
+                <select id="cumpleMes" class="field">
+                  <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+                  <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+                  <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+                  <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cumpleDia">Día</label>
+                <input id="cumpleDia" type="number" min="1" max="31" class="field" required placeholder="Ej. 15">
+              </div>
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl">Guardar miembro</button>
+              <button type="button" id="cumpleCancelar" class="px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">Limpiar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Miembros registrados</h2>
+          <span id="cumpleCount" class="text-sm text-slate-500"></span>
+        </div>
+        <div id="cumpleList" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <section id="panelSemanario" class="hidden space-y-8">
+      <form id="semanaInfoForm" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="font-serif text-2xl font-bold text-brand-900">Encabezado del semanario</h2>
+        <div class="mt-5 grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="semanaTitulo">Semana</label>
+            <input id="semanaTitulo" class="field" placeholder="Ej. Semana del 28 de diciembre al 3 de enero">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="semanaNotaAdmin">Nota al pie</label>
+            <input id="semanaNotaAdmin" class="field" placeholder="Ej. ¡Que el Señor bendiga a cada hermano!">
+          </div>
+        </div>
+        <div class="mt-4"><button type="submit" class="bg-brand-900 hover:bg-brand-800 text-white font-semibold px-5 py-2.5 rounded-xl">Guardar encabezado</button></div>
+      </form>
+
+      <div class="grid lg:grid-cols-5 gap-8">
+        <form id="cultoForm" class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Culto o reunión</h2>
+          <p class="text-sm text-slate-500 mt-1">Define el día, quién dirige y quién predica en cada culto, ayuno o vigilia.</p>
+          <div class="mt-5 space-y-4">
+            <input type="hidden" id="cultoId">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cultoDia">Día u ocasión</label>
+              <input id="cultoDia" class="field" required placeholder="Ej. Martes, Domingo, Según se convoque">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cultoNombre">Nombre del culto</label>
+              <input id="cultoNombre" class="field" required placeholder="Ej. Culto de oración">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cultoHora">Hora de inicio</label>
+              <input id="cultoHora" class="field" value="7:30 PM" placeholder="Ej. 7:30 PM">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cultoDirigir">Quién dirige</label>
+              <input id="cultoDirigir" class="field" required placeholder="Ej. Pedro y Ana">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cultoPredicar">Quién predica</label>
+              <input id="cultoPredicar" class="field" required placeholder="Ej. Pastor Juan">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="cultoDetalle">Detalle (opcional)</label>
+              <input id="cultoDetalle" class="field" placeholder="Ej. Se anuncia con anticipación">
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl">Guardar</button>
+              <button type="button" id="cultoCancelar" class="px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">Limpiar</button>
+            </div>
+          </div>
+        </form>
+        <div class="lg:col-span-3">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-2xl font-bold text-brand-900">Cultos y predicaciones</h2>
+            <span id="cultosCount" class="text-sm text-slate-500"></span>
+          </div>
+          <div id="cultosList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-8">
+        <form id="rolForm" class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Otro encargado</h2>
+          <p class="text-sm text-slate-500 mt-1">Ej. Escuela dominical, alabanza, oración, sonido.</p>
+          <div class="mt-5 space-y-4">
+            <input type="hidden" id="rolId">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="rolCargo">Cargo o tarea</label>
+              <input id="rolCargo" class="field" required placeholder="Ej. Escuela dominical">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="rolPersonas">Encargado(s)</label>
+              <input id="rolPersonas" class="field" required placeholder="Ej. Ana y Pedro">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="rolDetalle">Detalle (opcional)</label>
+              <input id="rolDetalle" class="field" placeholder="Ej. Clases de niños y jóvenes">
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl">Guardar</button>
+              <button type="button" id="rolCancelar" class="px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">Limpiar</button>
+            </div>
+          </div>
+        </form>
+        <div class="lg:col-span-3">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-2xl font-bold text-brand-900">Encargados adicionales</h2>
+            <span id="rolesCount" class="text-sm text-slate-500"></span>
+          </div>
+          <div id="rolesList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-8">
+        <form id="limpiezaForm" class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-900">Limpieza por día</h2>
+          <p class="text-sm text-slate-500 mt-1">Asigna a los hermanos y el día que les toca.</p>
+          <div class="mt-5 space-y-4">
+            <input type="hidden" id="limpiezaId">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="limpiezaDia">Día</label>
+              <select id="limpiezaDia" class="field">
+                <option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="limpiezaPersonas">Encargado(s)</label>
+              <input id="limpiezaPersonas" class="field" required placeholder="Ej. Rosa y Carmen">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="limpiezaDetalle">Área / detalle (opcional)</label>
+              <input id="limpiezaDetalle" class="field" placeholder="Ej. Santuario y baños">
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-brand-900 hover:bg-brand-800 text-white font-semibold px-4 py-3 rounded-xl">Guardar</button>
+              <button type="button" id="limpiezaCancelar" class="px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-600 hover:bg-slate-50">Limpiar</button>
+            </div>
+          </div>
+        </form>
+        <div class="lg:col-span-3">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-2xl font-bold text-brand-900">Calendario de limpieza</h2>
+            <span id="limpiezaCount" class="text-sm text-slate-500"></span>
+          </div>
+          <div id="limpiezaList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-brand-900 text-white px-5 py-3 rounded-full shadow-lg text-sm font-medium opacity-0 pointer-events-none transition-opacity"></div>
+
+  <script src="assets/js/admin.js" defer></script>
+
+  <script src="assets/js/admin-auth.js" defer></script>
+</body>
+</html>
+
+

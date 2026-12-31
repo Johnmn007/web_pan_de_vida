@@ -1,0 +1,311 @@
+/* =============================================
+   IDDP Pan de Vida — Estilos principales
+   ============================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #1e293b;
+  background: #fff;
+}
+.font-serif {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+/* ── Accesibilidad: skip link ── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  background: #163b7a;
+  color: #fff;
+  border-radius: 0.5rem;
+  z-index: 10000;
+}
+
+/* ── Hero ── */
+.hero-bg {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(11, 31, 68, 0.88) 0%,
+      rgba(22, 59, 122, 0.78) 45%,
+      rgba(22, 59, 122, 0.42) 100%
+    ),
+    url("../images/port_pdv.jpg") center 28% / cover no-repeat;
+}
+
+/* ── Tipografía sección kicker ── */
+.section-kicker {
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2560b8;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Cards ── */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(22, 59, 122, 0.14);
+}
+
+/* ── Navbar links ── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #f4c542;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── Botones ── */
+.btn-primary {
+  background: #f4c542;
+  color: #163b7a;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 24px rgba(244, 197, 66, 0.28);
+}
+.btn-primary:hover {
+  background: #ffd45a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(244, 197, 66, 0.36);
+}
+.btn-outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  transition: all 0.25s ease;
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* ── Patrón de fondo ── */
+.pattern {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(22, 59, 122, 0.055) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+/* ── Imágenes ── */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Campos de formulario ── */
+.field {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #dbe3ef;
+  border-radius: 0.85rem;
+  font: inherit;
+  color: #1e293b;
+  background: #fff;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.field:focus {
+  outline: none;
+  border-color: #2560b8;
+  box-shadow: 0 0 0 4px rgba(37, 96, 184, 0.1);
+}
+.field::placeholder {
+  color: #94a3b8;
+}
+
+/* ── Focus visible global ── */
+:focus-visible {
+  outline: 2px solid #f4c542;
+  outline-offset: 3px;
+}
+
+/* ── Tarjetas de avisos ── */
+.notice-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.notice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(16, 42, 67, 0.12);
+}
+
+/* ── Galería ── */
+.gallery-item {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(16, 42, 67, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #dbe5f3;
+  cursor: pointer;
+}
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(16, 42, 67, 0.14);
+}
+.gallery-item img,
+.gallery-item .img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.gallery-item > img {
+  aspect-ratio: 4/3;
+}
+.gallery-item:hover img,
+.gallery-item:hover .img-cover {
+  transform: scale(1.03);
+}
+.g-overlay {
+  opacity: 1;
+}
+.filter-btn.active {
+  background: #163b7a;
+  color: #fff;
+  border-color: #163b7a;
+}
+#lightbox.open {
+  display: flex;
+}
+
+/* ── Hoja de cumpleaños (estilo boletín) ── */
+.bd-sheet {
+  background: #fefaf6;
+  border: 10px solid #262525;
+  box-shadow: 0 18px 50px rgba(16, 42, 67, 0.14);
+  padding: 2rem 2.25rem 1.5rem;
+  position: relative;
+}
+.bd-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(192, 144, 48, 0.35);
+  pointer-events: none;
+}
+.bd-title {
+  font-family: "Fraunces", Georgia, serif;
+  color: #c09030;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+.bd-sub {
+  color: #5f88a8;
+  text-align: center;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.bd-month {
+  color: #d97757;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  border-bottom: 1px solid rgba(192, 144, 48, 0.35);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+.bd-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.24rem 0;
+  border-bottom: 1px dashed rgba(38, 37, 37, 0.1);
+  font-size: 0.85rem;
+  color: #33302c;
+}
+.bd-row:last-child {
+  border-bottom: none;
+}
+.bd-day {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: #c09030;
+  min-width: 1.6rem;
+  font-size: 0.92rem;
+}
+.bd-verse {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  color: #8a7355;
+  text-align: center;
+  font-size: 0.82rem;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(192, 144, 48, 0.28);
+}
+
+/* ── Semanario ── */
+.sem-role {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sem-role:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.1);
+}
+.sem-day {
+  border-left: 3px solid #f4c542;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .bd-sheet {
+    border-width: 6px;
+    padding: 1.25rem 1rem 1rem;
+  }
+}
+
+/* ── Movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .card, .btn-primary, .btn-outline, .nav-link::after {
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

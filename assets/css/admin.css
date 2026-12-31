@@ -1,0 +1,50 @@
+/* =============================================
+   IDDP Pan de Vida — Estilos panel de admin
+   ============================================= */
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #f6f8fc;
+  color: #1e293b;
+}
+
+.font-serif { font-family: 'Fraunces', Georgia, serif; }
+
+/* ── Campos de formulario ── */
+.field {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid #dbe3ef;
+  border-radius: .85rem;
+  font: inherit;
+  color: #1e293b;
+  background: #fff;
+  transition: box-shadow .2s, border-color .2s;
+}
+.field:focus {
+  outline: none;
+  border-color: #2560b8;
+  box-shadow: 0 0 0 4px rgba(37,96,184,.10);
+}
+
+/* ── Tabs activos ── */
+.tab.active {
+  background: #163b7a;
+  color: #fff;
+  border-color: #163b7a;
+}
+
+/* ── Puerta de acceso (pantalla de login) ── */
+#adminGate {
+  position: fixed;
+  inset: 0;
+  background: #0b1f44;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+#adminGate .gate-card { margin: auto 0; }
+#adminGate.hidden     { display: none; }

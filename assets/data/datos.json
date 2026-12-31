@@ -1,0 +1,119 @@
+{
+  "avisos": [
+    {
+      "id": "a1",
+      "tipo": "Evento",
+      "titulo": "Culto especial de aniversario",
+      "fecha": "2026-06-15",
+      "descripcion": "Acompáñanos a celebrar un año más de la fidelidad de Dios en nuestra iglesia. ¡Trae a tu familia!",
+      "destacado": true
+    },
+    {
+      "id": "a2",
+      "tipo": "Aviso",
+      "titulo": "Escuela bíblica para niños",
+      "fecha": "2026-04-20",
+      "descripcion": "Inscripciones abiertas para la escuela bíblica dominical. Un espacio seguro y divertido para los más pequeños.",
+      "destacado": false
+    },
+    {
+      "id": "a3",
+      "tipo": "Oración",
+      "titulo": "Cadena de oración de la semana",
+      "fecha": "2026-04-13",
+      "descripcion": "Nos unimos en oración por las familias de Manantay. Envíanos tu pedido de oración por WhatsApp.",
+      "destacado": false
+    }
+  ],
+  "actividades": [
+    { "id": "g1", "tipo": "foto", "titulo": "Aniversario de la iglesia", "fecha": "2025-06-01", "src": "assets/images/aniv.jpg" },
+    { "id": "g2", "tipo": "foto", "titulo": "Celebración congregacional", "fecha": "2025-06-01", "src": "assets/images/aniv_1.jpg" },
+    { "id": "g3", "tipo": "foto", "titulo": "Aniversario 25", "fecha": "2025-06-01", "src": "assets/images/aniv2.jpg" },
+    { "id": "g4", "tipo": "foto", "titulo": "Alabanza y adoración", "fecha": "2025-06-01", "src": "assets/images/aniv3.jpg" },
+    { "id": "g5", "tipo": "foto", "titulo": "Reunión de la congregación", "fecha": "2025-06-01", "src": "assets/images/aniv4.jpg" },
+    { "id": "g6", "tipo": "foto", "titulo": "Familia en Cristo", "fecha": "2025-06-01", "src": "assets/images/aniv5.jpg" },
+    { "id": "g7", "tipo": "foto", "titulo": "Familia Pan de Vida", "fecha": "2025-06-01", "src": "assets/images/aniv6.jpg" },
+    { "id": "g8", "tipo": "foto", "titulo": "Celebración", "fecha": "2025-06-01", "src": "assets/images/aniv7.jpg" },
+    { "id": "g9", "tipo": "foto", "titulo": "Juntos en fe", "fecha": "2025-06-01", "src": "assets/images/aniv8.jpg" },
+    { "id": "g10", "tipo": "foto", "titulo": "Comunidad", "fecha": "2025-06-01", "src": "assets/images/aniv9.jpg" },
+    { "id": "g11", "tipo": "foto", "titulo": "Aniversario", "fecha": "2025-06-01", "src": "assets/images/aniv10.jpg" },
+    { "id": "n1", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/nin\u00f1os.jpg" },
+    { "id": "n2", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/ni\u00f13.jpg" },
+    { "id": "n3", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/ni\u00f14.jpg" },
+    { "id": "n4", "tipo": "foto", "titulo": "Ministerio de niños", "fecha": "2025-08-01", "src": "assets/images/no\u00f12.jpg" }
+  ],
+  "cumpleanos": [
+    { "id": "c1", "mes": 1, "dia": 5, "nombre": "David Mendoza" },
+    { "id": "c2", "mes": 1, "dia": 12, "nombre": "Rosa Quispe" },
+    { "id": "c3", "mes": 1, "dia": 18, "nombre": "Pedro Huamán" },
+    { "id": "c4", "mes": 1, "dia": 25, "nombre": "Lucía Vargas" },
+    { "id": "c5", "mes": 2, "dia": 2, "nombre": "Mateo Flores" },
+    { "id": "c6", "mes": 2, "dia": 14, "nombre": "Elena Condori" },
+    { "id": "c7", "mes": 2, "dia": 20, "nombre": "José Ramos" },
+    { "id": "c8", "mes": 2, "dia": 28, "nombre": "Carmen Salazar" },
+    { "id": "c9", "mes": 3, "dia": 8, "nombre": "Samuel Rojas" },
+    { "id": "c10", "mes": 3, "dia": 15, "nombre": "Islabel Torres" },
+    { "id": "c11", "mes": 3, "dia": 22, "nombre": "Andrés Medina" },
+    { "id": "c12", "mes": 3, "dia": 30, "nombre": "Sofía Castillo" },
+    { "id": "c13", "mes": 4, "dia": 3, "nombre": "Daniel Paredes" },
+    { "id": "c14", "mes": 4, "dia": 11, "nombre": "Valeria Ríos" },
+    { "id": "c15", "mes": 4, "dia": 19, "nombre": "Gabriel Chávez" },
+    { "id": "c16", "mes": 4, "dia": 27, "nombre": "Camila Ortega" },
+    { "id": "c17", "mes": 5, "dia": 6, "nombre": "Lucas Silva" },
+    { "id": "c18", "mes": 5, "dia": 14, "nombre": "Victoria Morales" },
+    { "id": "c19", "mes": 5, "dia": 21, "nombre": "Nicolás Guerrero" },
+    { "id": "c20", "mes": 5, "dia": 29, "nombre": "Mariana Vega" },
+    { "id": "c21", "mes": 6, "dia": 1, "nombre": "Sebastián Cruz" },
+    { "id": "c22", "mes": 6, "dia": 10, "nombre": "Renata Delgado" },
+    { "id": "c23", "mes": 6, "dia": 17, "nombre": "Leonardo Herrera" },
+    { "id": "c24", "mes": 6, "dia": 24, "nombre": "Valentina Núñez" },
+    { "id": "c25", "mes": 7, "dia": 4, "nombre": "Alejandro Acosta" },
+    { "id": "c26", "mes": 7, "dia": 13, "nombre": "Antonella Pineda" },
+    { "id": "c27", "mes": 7, "dia": 20, "nombre": "Diego Molina" },
+    { "id": "c28", "mes": 7, "dia": 27, "nombre": "Isabella Soto" },
+    { "id": "c29", "mes": 8, "dia": 7, "nombre": "Martín Cabrera" },
+    { "id": "c30", "mes": 8, "dia": 16, "nombre": "Emilia Aguilar" },
+    { "id": "c31", "mes": 8, "dia": 23, "nombre": "Tomás Espinoza" },
+    { "id": "c32", "mes": 8, "dia": 31, "nombre": "Paula Mendoza" },
+    { "id": "c33", "mes": 9, "dia": 5, "nombre": "Felipe Contreras" },
+    { "id": "c34", "mes": 9, "dia": 12, "nombre": "Natalia Farfán" },
+    { "id": "c35", "mes": 9, "dia": 19, "nombre": "Ignacio Bravo" },
+    { "id": "c36", "mes": 9, "dia": 26, "nombre": "Juliana Rojas" },
+    { "id": "c37", "mes": 10, "dia": 9, "nombre": "Ricardo Villanueva" },
+    { "id": "c38", "mes": 10, "dia": 18, "nombre": "Daniela Montoya" },
+    { "id": "c39", "mes": 10, "dia": 25, "nombre": "Fernando Ocampo" },
+    { "id": "c40", "mes": 10, "dia": 30, "nombre": "Gabriela Paz" },
+    { "id": "c41", "mes": 11, "dia": 2, "nombre": "Mauricio León" },
+    { "id": "c42", "mes": 11, "dia": 11, "nombre": "Andrea Guzmán" },
+    { "id": "c43", "mes": 11, "dia": 19, "nombre": "Víctor Campos" },
+    { "id": "c44", "mes": 11, "dia": 28, "nombre": "Beatriz Sandoval" },
+    { "id": "c45", "mes": 12, "dia": 6, "nombre": "Raúl Fuentes" },
+    { "id": "c46", "mes": 12, "dia": 15, "nombre": "Claudia Mejía" },
+    { "id": "c47", "mes": 12, "dia": 22, "nombre": "Héctor Navarro" },
+    { "id": "c48", "mes": 12, "dia": 31, "nombre": "Patricia Rubio" }
+  ],
+  "semanario": {
+    "semana": "Semana actual",
+    "nota": "Las responsabilidades se actualizan cada semana desde el panel de administración.",
+    "cultos": [
+      { "id": "v1", "dia": "Martes", "hora": "7:30 PM", "nombre": "Culto de oración", "dirigir": "Por asignar", "predicar": "Por asignar", "detalle": "" },
+      { "id": "v2", "dia": "Jueves", "hora": "7:30 PM", "nombre": "Culto familiar", "dirigir": "Por asignar", "predicar": "Por asignar", "detalle": "" },
+      { "id": "v3", "dia": "Sábado", "hora": "7:30 PM", "nombre": "Culto de juvenil", "dirigir": "Por asignar", "predicar": "Por asignar", "detalle": "" },
+      { "id": "v4", "dia": "Domingo", "hora": "7:30 PM", "nombre": "Culto familiar y evangelístico", "dirigir": "Por asignar", "predicar": "Por asignar", "detalle": "" },
+      { "id": "v5", "dia": "Según se convoque", "hora": "7:30 PM", "nombre": "Ayunos y vigilias", "dirigir": "Por asignar", "predicar": "Por asignar", "detalle": "Se programan según la agenda de la iglesia" }
+    ],
+    "roles": [
+      { "id": "r1", "cargo": "Escuela dominical", "personas": "Por asignar", "detalle": "Clases de niños, jóvenes y adultos · Domingos 9:00 AM" },
+      { "id": "r4", "cargo": "Alabanza y adoración", "personas": "Por asignar", "detalle": "Equipo de alabanza" },
+      { "id": "r5", "cargo": "Oración", "personas": "Por asignar", "detalle": "Intercesión por la congregación" }
+    ],
+    "limpieza": [
+      { "id": "l1", "dia": "Lunes", "personas": "Por asignar", "detalle": "Santuario y escaleras" },
+      { "id": "l2", "dia": "Martes", "personas": "Por asignar", "detalle": "Salones de la escuela dominical" },
+      { "id": "l3", "dia": "Miércoles", "personas": "Por asignar", "detalle": "Santuario y baños" },
+      { "id": "l4", "dia": "Jueves", "personas": "Por asignar", "detalle": "Patios y entradas" },
+      { "id": "l5", "dia": "Viernes", "personas": "Por asignar", "detalle": "Preparación para el culto" },
+      { "id": "l6", "dia": "Sábado", "personas": "Por asignar", "detalle": "Arreglo final del santuario" }
+    ]
+  }
+}
